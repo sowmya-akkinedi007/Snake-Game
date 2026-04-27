@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.05) 0%, transparent 40%);
+  }
+}
+
+@layer utilities {
+  .neon-border-cyan {
+    box-shadow: 0 0 5px theme('colors.cyan.500'), 
+                0 0 10px theme('colors.cyan.500/50'),
+                inset 0 0 5px theme('colors.cyan.500/30');
+  }
+  
+  .neon-border-pink {
+    box-shadow: 0 0 5px theme('colors.pink.500'), 
+                0 0 10px theme('colors.pink.500/50'),
+                inset 0 0 5px theme('colors.pink.500/30');
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 5px theme('colors.cyan.400'),
+                 0 0 10px theme('colors.cyan.400/50');
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 5px theme('colors.pink.400'),
+                 0 0 10px theme('colors.pink.400/50');
+  }
+
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10;
+  }
+}
